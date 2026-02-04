@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Undangan Pernikahan</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --denim:#4f6d8c;
+  --soft:#f4f6fa;
+}
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:var(--soft);
+  color:#333;
+}
+
+/* OPENING */
+#opening{
+  position:fixed;
+  inset:0;
+  background:var(--denim);
+  color:white;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:99;
+  text-align:center;
+}
+#opening button{
+  margin-top:25px;
+  padding:12px 32px;
+  border:none;
+  border-radius:30px;
+  background:white;
+  color:var(--denim);
+  font-size:16px;
+}
+
+/* SECTION */
+section{
+  padding:60px 18px;
+  max-width:900px;
+  margin:auto;
+}
+.card{
+  position:relative;
+  background:white;
+  border-radius:22px;
+  padding:38px;
+  margin-bottom:40px;
+  border:1.5px solid var(--denim);
+  box-shadow:0 12px 30px rgba(0,0,0,.08);
+  animation:fadeUp 1s ease;
+}
+h2{
+  font-family:'Playfair Display',serif;
+  text-align:center;
+  margin-bottom:18px;
+  color:#3a4a63;
+}
+.center{text-align:center}
+
+/* FLORAL */
+.floral{
+  position:absolute;
+  width:80px;height:80px;
+  background:url("https://i.imgur.com/Q6aZJ4p.png") no-repeat center/contain;
+  opacity:.8;
+}
+.tl{top:-20px;left:-20px}
+.br{bottom:-20px;right:-20px;transform:rotate(180deg)}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(25px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* INPUT */
+input,textarea{
+  width:100%;
+  padding:12px;
+  margin-bottom:10px;
+  border-radius:12px;
+  border:1px solid #ccc;
+  font-family:'Poppins'
+}
+button.send{
+  background:var(--denim);
+  color:white;
+  border:none;
+  padding:12px 30px;
+  border-radius:25px;
+}
+iframe{width:100%;border-radius:18px;border:0}
+
+/* TIMELINE */
+.timeline{
+  border-left:2px solid var(--denim);
+  padding-left:20px;
+}
+.timeline p{
+  margin-bottom:15px;
+}
+
+/* MOBILE */
+@media(max-width:480px){
+  .card{padding:30px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- OPENING -->
+<div id="opening">
+  <h1>Undangan Pernikahan</h1>
+  <p>Junaedy & Ayu</p>
+  <button onclick="openInvite()">Buka Undangan</button>
+</div>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_2c0a3cdb6f.mp3">
+</audio>
+
+<section>
+
+<!-- NAMA -->
+<div class="card center">
+  <span class="floral tl"></span>
+  <span class="floral br"></span>
+  <h2>Junaedy Arya Tama W<br>&<br>Ayu Kusumawati</h2>
+  <p>Selasa, 7 April 2026</p>
+</div>
+
+<!-- COUNTDOWN -->
+<div class="card center">
+  <h2>Menuju Hari Bahagia</h2>
+  <p id="countdown"></p>
+</div>
+
+<!-- CERITA -->
+<div class="card">
+  <h2>Cerita Cinta</h2>
+  <div class="timeline">
+    <p><b>2019</b> — Pertemuan pertama yang sederhana.</p>
+    <p><b>2022</b> — Komitmen tumbuh bersama.</p>
+    <p><b>2026</b> — Mengikat janji suci selamanya.</p>
+  </div>
+</div>
+
+<!-- AKAD -->
+<div class="card center">
+  <h2>Akad Nikah</h2>
+  <p>Pukul 08.00 WIB</p>
+</div>
+
+<!-- RESEPSI -->
+<div class="card center">
+  <h2>Resepsi</h2>
+  <p>Pukul 11.00 WIB</p>
+  <p>Jl Ki Jayeng RT.03 RW.01 Batang</p>
+</div>
+
+<!-- MAP -->
+<div class="card">
+  <h2>Lokasi Acara</h2>
+  <iframe src="https://www.google.com/maps?q=Jl%20Ki%20Jayeng%20Batang&output=embed"></iframe>
+</div>
+
+<!-- REKENING -->
+<div class="card center">
+  <h2>Hadiah Pernikahan</h2>
+  <p>BCA<br><b>1234567890</b><br>a.n Ayu Kusumawati</p>
+</div>
+
+<!-- UCAPAN -->
+<div class="card">
+  <h2>Ucapan & Doa</h2>
+  <input id="nama" placeholder="Nama">
+  <textarea id="pesan" placeholder="Ucapan & doa"></textarea>
+  <div class="center">
+    <button class="send" onclick="kirim()">Kirim</button>
+  </div>
+  <div id="list"></div>
+</div>
+
+</section>
+
+<script>
+function openInvite(){
+  opening.style.display="none";
+  music.play();
+}
+
+/* COUNTDOWN */
+const target=new Date("April 7, 2026 08:00:00").getTime();
+setInterval(()=>{
+  const d=target-new Date().getTime();
+  countdown.innerHTML=d<0?"Hari Bahagia 🤍":
+    Math.floor(d/86400000)+" Hari "+
+    Math.floor((d%86400000)/3600000)+" Jam "+
+    Math.floor((d%3600000)/60000)+" Menit "+
+    Math.floor((d%60000)/1000)+" Detik";
+},1000);
+
+/* UCAPAN REALTIME (LOCAL) */
+function kirim(){
+  const data=JSON.parse(localStorage.getItem("ucapan")||"[]");
+  data.push({n:nama.value,p:pesan.value});
+  localStorage.setItem("ucapan",JSON.stringify(data));
+  tampil();
+  nama.value="";pesan.value="";
+}
+function tampil(){
+  list.innerHTML="";
+  (JSON.parse(localStorage.getItem("ucapan")||"[]")).forEach(u=>{
+    list.innerHTML+=`<p><b>${u.n}</b><br>${u.p}</p><hr>`;
+  });
+}
+tampil();
+</script>
+
+</body>
+</html>
